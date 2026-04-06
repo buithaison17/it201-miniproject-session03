@@ -89,21 +89,21 @@ public class HomeController {
         model.addAttribute("totalStudent", totalStudent);
 
         // Phần trăm sinh viên trạng thái đang học
-        double studyingPercentage = students.stream()
+        double studyingPercentage = (double) students.stream()
                 .filter(s -> s.getStatus() == StudentStatus.STUDYING)
-                .count() / (double) totalStudent * 100;
+                .count() / totalStudent * 100;
         model.addAttribute("studyingPercentage", studyingPercentage);
 
         // Phần trăm sinh viên trạng thái đã tốt nghiệp
-        double graduatedPercentage = students.stream()
+        double graduatedPercentage = (double) students.stream()
                 .filter(s -> s.getStatus() == StudentStatus.GRADUATED)
-                .count() / (double) totalStudent * 100;
+                .count() / totalStudent * 100;
         model.addAttribute("graduatedPercentage", graduatedPercentage);
 
         //  Phần trăm sinh viên trạng thái bảo lưu
-        double reservedPercentage = students.stream()
+        double reservedPercentage = (double) students.stream()
                 .filter(s -> s.getStatus() == StudentStatus.RESERVED)
-                .count() / (double) totalStudent * 100;
+                .count() / totalStudent * 100;
         model.addAttribute("reservedPercentage", reservedPercentage);
 
         // GPA trung bình.
