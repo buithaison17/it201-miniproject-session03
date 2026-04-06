@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Controller
 public class HomeController {
@@ -33,6 +34,7 @@ public class HomeController {
 
     @GetMapping({"/", "/home"})
     public String getStudents(@RequestParam(value = "sortBy", required = false) String sortBy,
+                              @RequestParam(value = "search", required = false) String search,
                               Model model) {
 
         List<Student> sortedStudents = new ArrayList<>(students);
@@ -52,10 +54,15 @@ public class HomeController {
         }
 
         //LỌC DỮ LIỆU
-
+        if (search != null) {
+            sortedStudents = sortedStudents.stream()
+                    .filter(s -> s.getFullName().toLowerCase().contains(search.toLowerCase())).toList();
+        }
 
         model.addAttribute("students", sortedStudents);
         model.addAttribute("currentSort", sortBy);
+        model.addAttribute("search", search);
+        model.addAttribute("totalSearch", sortedStudents.size());
         return "home";
     }
 
